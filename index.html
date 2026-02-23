@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อสอบวิชาการผดุงครรภ์ ชุดที่ 3 (40 ข้อ)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #ecfeff; /* Cyan background tint */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        @media (min-width: 500px) {
+            .slide-container {
+                height: 95vh;
+                border-radius: 24px;
+                border: 1px solid #a5f3fc; /* Cyan border */
+            }
+        }
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .choice-btn:active {
+            transform: scale(0.98);
+        }
+        .correct {
+            background-color: #f0fdf4 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+        }
+        .wrong {
+            background-color: #fef2f2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+        }
+        .correct-mark {
+            background-color: #16a34a !important;
+            border-color: #16a34a !important;
+            color: white !important;
+        }
+        .wrong-mark {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: white !important;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #ecfeff;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #67e8f9;
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Header -->
+        <div id="quiz-header" class="hidden bg-cyan-600 px-6 py-4 shadow-md z-20 shrink-0 text-white">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <h1 class="text-xl font-bold text-white">วิชาการผดุงครรภ์</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="text-xs text-cyan-100 opacity-90">ชุดที่ 3 (40 ข้อ)</span>
+                        <span class="bg-cyan-500 text-[10px] px-2 py-0.5 rounded-full border border-cyan-400 flex items-center gap-1 text-white">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="timer-display">00:00</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-cyan-700/50 px-3 py-1 rounded-full text-sm font-bold backdrop-blur-sm border border-cyan-500/30 text-white">
+                    <span id="current-q">1</span> / <span id="total-q">40</span>
+                </div>
+            </div>
+            <div class="w-full bg-cyan-800/30 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-cyan-200 h-full transition-all duration-300" style="width: 1%"></div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 bg-slate-50" id="content-area">
+            
+            <!-- Start Screen -->
+            <div id="start-screen" class="relative h-full flex flex-col items-center justify-center text-center p-6 fade-in">
+                <div class="w-24 h-24 bg-cyan-100 rounded-3xl flex items-center justify-center mb-6 shadow-sm border border-cyan-200">
+                    <svg class="w-12 h-12 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-xs font-bold text-cyan-600 uppercase tracking-[0.2em] mb-2">เตรียมสอบ</h2>
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-4 tracking-tight">วิชาการผดุงครรภ์<br><span class="text-cyan-600 text-2xl font-bold">ชุดที่ 3</span></h1>
+                <p class="text-slate-500 mb-10 leading-relaxed font-light">จำนวน 40 ข้อ<br>พร้อมเฉลยละเอียดและจับเวลา</p>
+                
+                <button onclick="startQuiz()" class="w-full max-w-[280px] py-4 bg-cyan-600 text-white font-bold rounded-2xl hover:bg-cyan-700 transition-all shadow-xl shadow-cyan-100 flex items-center justify-center gap-3 group">
+                    เริ่มทำข้อสอบ
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </button>
+
+                <!-- Footer Text -->
+                 <div class="absolute bottom-6 left-0 w-full text-center">
+                    <span class="text-[11px] text-slate-400 font-light">เเบบทดสอบนี้เป็นลิขสิทธิ์ของร้านดอกไม้(เเนวข้อสอบสภาพยาบาล)</span>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="hidden fade-in py-8">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-cyan-100 rounded-full mb-4">
+                        <svg class="w-10 h-10 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800">ทำข้อสอบเรียบร้อย!</h2>
+                    <p class="text-slate-500 font-light">สรุปผลคะแนนของคุณ</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-cyan-600" id="result-score">0 / 40</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">คะแนนที่ได้</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-slate-600" id="result-time">00:00</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">เวลาที่ใช้</span>
+                    </div>
+                </div>
+
+                <div class="bg-cyan-50 border border-cyan-100 rounded-2xl p-6 mb-8 text-center">
+                    <span class="block text-sm text-cyan-800 font-medium mb-1">ร้อยละของคุณ</span>
+                    <span class="text-4xl font-black text-cyan-700" id="result-percent">0%</span>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="viewReview()" class="w-full py-4 bg-white border border-cyan-600 text-cyan-600 font-bold rounded-xl hover:bg-cyan-50 transition-colors shadow-sm">ตรวจสอบคำตอบ</button>
+                    <button onclick="resetQuiz()" class="w-full py-4 bg-cyan-600 text-white font-bold rounded-xl hover:bg-cyan-700 transition-all shadow-md shadow-cyan-200 font-bold">กลับหน้าแรก</button>
+                </div>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="question-view" class="hidden">
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 mb-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-cyan-500"></div>
+                    <span class="text-cyan-600 font-bold text-sm block mb-2 uppercase tracking-wide">คำถาม</span>
+                    <p id="question-text" class="text-lg text-slate-800 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-3 mb-6" id="choices-container"></div>
+
+                <div id="explanation-box" class="hidden fade-in bg-slate-100 border border-slate-200 rounded-xl p-5 mb-6 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3 border-b border-slate-200 pb-2">
+                        <div class="bg-slate-200 p-1.5 rounded-lg">
+                            <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <span class="font-bold text-slate-700 text-base">เฉลยและเหตุผล</span>
+                    </div>
+                    <div id="explanation-content" class="text-slate-600 text-sm leading-relaxed space-y-2 font-light"></div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-3 rounded-lg border border-slate-300 bg-white text-slate-600 font-medium hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        ก่อนหน้า
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-4 py-3 rounded-lg bg-cyan-600 text-white font-medium hover:bg-cyan-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-cyan-200 font-bold">
+                        <span id="next-text">ถัดไป</span>
+                        <svg id="next-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                 <div class="mb-8">
+                    <select id="jump-select" onchange="jumpToQuestion(this.value)" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm text-slate-600 bg-white shadow-sm outline-none">
+                        <option value="">-- ไปยังข้อที่ --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                text: "ข้อ 1. บทบาทพยาบาลผดุงครรภ์ ในการพัฒนาคุณภาพบริการมารดาและทารก ควรเป็นไปตามข้อใด",
+                choices: [
+                    { id: 1, text: "ให้ความรู้แก่ผู้รับบริการทุกด้าน" },
+                    { id: 2, text: "ค้นหาความผิดปกติด้านร่างกาย" },
+                    { id: 3, text: "มีความรู้ความชำนาญด้านดูแลในโรงพยาบาลและชุมชน" },
+                    { id: 4, text: "ส่งเสริมครอบครัวและชุมชนมีส่วนร่วมในการดูแลมารดาและทารก" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> ส่งเสริมครอบครัวและชุมชนมีส่วนร่วมในการดูแลมารดาและทารก<br><br><strong>เหตุผล:</strong> เนื่องจาก บทบาทพยาบาลผดุงครรภ์ ในการพัฒนาคุณภาพบริการมารดาและทารกตามที่กฎหมายกำหนด มีดังนี้ “การประกอบวิชาชีพการผดุงครรภ์” หมายความว่า การปฏิบัติหน้าที่ต่อหญิงมีครรภ์ หญิงหลังคลอด ทารกแรกเกิด และครอบครัว โดยมีการกระทำดังต่อไปนี้<br>1. การสอน การแนะนำ การให้คำปรึกษา และการแก้ปัญหาเกี่ยวกับสุขภาพอนามัย<br>2. การกระทำต่อร่างกายและจิตใจของหญิงมีครรภ์ หญิงหลังคลอด และทารกแรกเกิด เพื่อป้องกันความผิดปกติในระยะตั้งครรภ์ ระยะคลอด และระยะหลังคลอด<br>3. การตรวจ การทำคลอด และการวางแผนครอบครัว<br>4. ช่วยเหลือแพทย์กระทำการรักษาโรค ทั้งนี้โดยอาศัยหลักวิทยาศาสตร์และศิลปะการผดุงครรภ์ในการประเมินสภาพ การวินิจฉัยปัญหา การวางแผน การปฏิบัติและการประเมินผล (จากคู่มือวิเคราะห์ข้อสอบการพยาบาลและการผดุงครรภ์)"
+            },
+            {
+                id: 2,
+                text: "ข้อ 2. การตายคลอดหมายถึงข้อใด",
+                choices: [
+                    { id: 1, text: "คลอดโดยการใช้เครื่องช่วยคลอด หลังคลอด 10 วันเสียชีวิตเนื่องจากมีน้ำคั่งในเยื่อหุ้มปอด" },
+                    { id: 2, text: "แรกคลอดไม่หายใจ ตัวอ่อนปวกเปียกเขียวทั้งตัว ฟัง Heart rate ไม่ได้" },
+                    { id: 3, text: "คลอดเมื่ออายุครรภ์ 27 สัปดาห์ เสียชีวิตทันทีหลังคลอด" },
+                    { id: 4, text: "คลอดก่อนกำหนด น้ำหนัก 1,000 กรัม ต้องอยู่ในตู้อบตลอดเวลา เสียชีวิต 1 เดือนหลังคลอด" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2.</strong> แรกคลอดไม่หายใจ ตัวอ่อนปวกเปียกเขียวทั้งตัว ฟัง Heart rate ไม่ได้<br><br><strong>เหตุผล:</strong> อธิบาย การตายคลอด หมายถึง ทารกคลอดออกมาไม่แสดงอาการของการมีชีวิตอยู่ คือ ไม่หายใจ สายสะดือไม่เต้น กล้ามเนื้อไม่กระตุก (จากหนังสือการพยาบาลสูติศาสตร์เล่ม 1 พ.ศ. 2543)"
+            },
+            {
+                id: 3,
+                text: "ข้อ 3. ผู้คลอดครรภ์ที่สองปากมดลูกเปิด 8 ซม. บาง 100 % station 0 MI แสดงว่าผู้คลอดอยู่ในระยะใด",
+                choices: [
+                    { id: 1, text: "Latent phase" },
+                    { id: 2, text: "Active phase" },
+                    { id: 3, text: "Transition phase" },
+                    { id: 4, text: "Stage of expulsion" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> Transition phase<br><br><strong>เหตุผล:</strong> Transition phase คือ เริ่มตั้งแต่ปากมดลูกเปิดขยาย 8-10 เซนติเมตร (จากหนังสือวิชา การพยาบาลสูติศาสตร์ เล่ม 2 โครงการสวัสดิการวิชาการ สถาบันพระบรมราชชนก กระทรวงสาธารณสุข พ.ศ. 2548)"
+            },
+            {
+                id: 4,
+                text: "ข้อ 4. ข้อใดเป็นวัตถุประสงค์ที่สำคัญของการเจาะถุงน้ำในระยะที่ 2 ของการคลอด",
+                choices: [
+                    { id: 1, text: "เพื่อเร่งการคลอด" },
+                    { id: 2, text: "ป้องกันทารกสำรักน้ำคร่ำ" },
+                    { id: 3, text: "เพื่อให้น้ำคร่ำชำระล้างช่องคลอด" },
+                    { id: 4, text: "ป้องกันไม่ให้สายสะดือพลัดต่ำ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> เพื่อเร่งการคลอด<br><br><strong>เหตุผล:</strong> อธิบาย การเจาะถุงน้ำเป็นการกระตุ้นการเจ็บครรภ์คลอดทำให้มดลูกหดรัดตัวเพิ่มขึ้น(ชัชวาล วงศ์สารี. (2557). จุดเน้นการสอบทางการพยาบาลและการผดุงครรภ์ กรุงเทพมหานคร ห้างหุ้นส่วนจำกัด เอ็น พี เพรส. หน้า 345)"
+            },
+            {
+                id: 5,
+                text: "ข้อ 5. การตรวจในข้อใดที่บ่งชี้ความก้าวหน้าของการคลอดได้ดีที่สุด",
+                choices: [
+                    { id: 1, text: "ตรวจพบส่วนนำเป็น Vertex" },
+                    { id: 2, text: "ตรวจพบถุงน้ำคร่ำแตก" },
+                    { id: 3, text: "ตรวจพบการบีบรัดตัวของมดลูก" },
+                    { id: 4, text: "ตรวจพบการเปิดขยายของปากมดลูก" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> ตรวจพบการบีบรัดตัวของมดลูก<br><br><strong>เหตุผล:</strong> อธิบาย การบีบรัดตัวของมดลูก เพราะเป็นตัวที่จะทำให้ปากมดลูกมีการเปิดขยายมากขึ้น และเป็นตัวช่วยให้ทารกเคลื่อนต่ำลงได้มากที่สุด (ชัชวาล วงศ์สารี (2557). จุดเน้นการสอบทางการพยาบาลและการผดุงครรภ์. กรุงเทพมหานคร: ห้างหุ้นส่วนจำกัด เอ็น พี เพรส. หน้า 342)"
+            },
+            {
+                id: 6,
+                text: "ข้อ 6. ปัจจัยที่ทำให้การดำเนินการคลอดเป็นปกติ จะต้องประกอบด้วยอะไรบ้าง",
+                choices: [
+                    { id: 1, text: "Primary Force, Presentation, Passenger" },
+                    { id: 2, text: "Passage, Passenger, Psychological factor" },
+                    { id: 3, text: "Power, Position, Passenger, Passage" },
+                    { id: 4, text: "Power, Passenger, Passage, Psychological factor" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> Power, Passenger, Passage, Psychological factor<br><br><strong>เหตุผล:</strong> การคลอดจะดำเนินไปตามปกติและสิ้นสุดลงในเวลาเหมาะสมหรือไม่นั้นขึ้นอยู่กับองค์ประกอบสำคัญ 3 ประการ คือ แรงผลักดัน (Power), สิ่งที่คลอดออกมา (Passenger), ช่องทางคลอด (Passage), และองค์ประกอบอื่นที่เกี่ยวข้องกับการดำเนินการคลอดอีก คือ สภาวะร่างกายและจิตใจ (Psychological factor) และท่าของผู้คลอด (จากหนังสือวิชา การพยาบาลสูติศาสตร์ เล่ม 2 โครงการสวัสดิการวิชาการ สถาบันพระบรมราชชนก กระทรวงสาธารณสุข พ.ศ. 2548)"
+            },
+            {
+                id: 7,
+                text: "ข้อ 7. รับใหม่ผู้คลอดครรภ์แรกสูง 145 เซนติเมตร I=2'30\" D=45\" ตรวจภายในพบ Cx dilate 3 cms. Effacement 100% station -2 MI สิ่งที่ต้องคำนึงถึงในการประเมินสภาพผู้คลอดรายนี้คือข้อใด",
+                choices: [
+                    { id: 1, text: "Power และ Passage" },
+                    { id: 2, text: "Passage และ Passenger" },
+                    { id: 3, text: "Passenger และ Psycho" },
+                    { id: 4, text: "Psycho และ Power" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2.</strong> Passage และ Passenger<br><br><strong>เหตุผล:</strong> Passage คือ ช่องทางคลอดที่ทารกต้องคลอดผ่านออกมา ประกอบด้วย 2 ส่วน คือ ช่องทางคลอดส่วนกระดูกและช่องทางคลอดอ่อนและ Passenger คือ สิ่งที่คลอดออกมา ได้แก่ทารก รก เยื่อหุ้มทารกและน้ำคร่ำ สิ่งที่สำคัญคือทารกต้องมีขนาดพอเหมาะกับหนทางคลอด (จากหนังสือวิชา การพยาบาลสูติศาสตร์ เล่ม 2 โครงการสวัสดิการวิชาการ สถาบันพระบรมราชชนก กระทรวงสาธารณสุข พ.ศ. 2548)"
+            },
+            {
+                id: 8,
+                text: "ข้อ 8. นางช่อทิพย์ G1P0 บอกกับท่านระหว่างรอคลอดว่า กลัวการคลอดไม่รู้ว่าคลอดเองได้หรือไม่ท่านจะให้การช่วยเหลืออย่างไร",
+                choices: [
+                    { id: 1, text: "อยู่เป็นเพื่อนและอธิบายกระบวนการคลอด" },
+                    { id: 2, text: "อยู่เป็นเพื่อนและสอนการเบ่งคลอดเพื่อไม่ให้การคลอดล่าช้า" },
+                    { id: 3, text: "อยู่เป็นเพื่อนเปิดโอกาสให้ระบายความรู้สึก" },
+                    { id: 4, text: "ให้การดูแลและบอกความก้าวหน้าการคลอดเป็นระยะ" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> ให้การดูแลและบอกความก้าวหน้าการคลอดเป็นระยะ<br><br><strong>เหตุผล:</strong> เมื่อผู้คลอดพยายามควบคุมตนเอง บอกความก้าวหน้าของการคลอดให้พยาบาล อยู่กับผู้คลอดให้มากที่สุดเท่าที่จะทำได้ (จากหนังสือการพยาบาลสูติศาสตร์ คลอด เล่ม 2 หน้า 67)"
+            },
+            {
+                id: 9,
+                text: "ข้อ 9. ความกลัวและความวิตกกังวลในระยะรอคลอดส่งผลให้เกิดการเปลี่ยนแปลงอย่างไร",
+                choices: [
+                    { id: 1, text: "PaCO2 เพิ่มขึ้น" },
+                    { id: 2, text: "Hypoventilation" },
+                    { id: 3, text: "Cardiac output ลดลง" },
+                    { id: 4, text: "02 consumption เพิ่มขึ้น" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> 02 consumption เพิ่มขึ้น<br><br><strong>เหตุผล:</strong> บางรายเจ็บปวดและกลัวมากมีการระบายอากาศหายใจมากกว่าปกติ ถ้าเป็นอยู่นานจะทำให้มี การขับคาร์บอนไดออกไซด์ออกมามากเกินไปค่าความดันของก๊าซคาร์บอนไดออกไซด์ในเลือดลดลงจึงเกิด ภาวะ hyperventilation ได้ (จากหนังสือการพยาบาลสูติศาสตร์ หนังสือการพยาบาลสูติศาสตร์ เล่ม 2 หน้า 37)"
+            },
+            {
+                id: 10,
+                text: "ข้อ 10. ข้อใดเป็นภาวะปกติของการคลอดระยะที่ 1",
+                choices: [
+                    { id: 1, text: "เริ่มเจ็บครรภ์จริงจนปากมดลูกเปิด 3 cms ใช้เวลา 20 hrs" },
+                    { id: 2, text: "ตั้งแต่ปากมดลูกเปิด 3 cms จนปากมดลูกเปิด 5 cms ใช้เวลา 6 – 8 hrs" },
+                    { id: 3, text: "ตั้งแต่ปากมดลูกเปิด 5 cms จนปากมดลูกเปิด 8 cms ใช้เวลา 2 – 4 hrs" },
+                    { id: 4, text: "ตั้งแต่ปากมดลูกเปิด 8 cms จนปากมดลูกเปิดหมดใช้เวลา 2-3 hrs" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> ตั้งแต่ปากมดลูกเปิด 5 cms จนปากมดลูกเปิด 8 cms ใช้เวลา 2 – 4 hrs<br><br><strong>เหตุผล:</strong> เนื่องจากในระยะที่ 1 ของการคลอด ปากมดลูกเปิด ครรภ์แรก 1.2 ซม./ชม. ครรภ์หลัง 1.5 ซม./ชม. (จากสาระทบทวน วิชาการพยาบาลมารดาและทารก พิมพ์ครั้งที่ 3 หน้า 65 )"
+            },
+            {
+                id: 11,
+                text: "ข้อ 11. การพยาบาลมารดาหลังคลอดทำคลอดรกโดยวิธีล้วงรก การพยาบาลระยะที่ 4 ของการคลอดที่เหมาะสมที่สุด เพื่อป้องกันภาวะแทรกซ้อน",
+                choices: [
+                    { id: 1, text: "ให้ทารกดูดนมมารดาโดยเร็ว" },
+                    { id: 2, text: "ทำความสะอาดช่องคลอดทุกวัน" },
+                    { id: 3, text: "ดูการหดตัวของมดลูกว่าแข็งเป็นก้อนกลมหรือไม่" },
+                    { id: 4, text: "ดูแลกระเพาะปัสสาวะให้ว่างเพื่อป้องกันภาวะมดลูกรัดตัวได้ไม่ดี" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> ดูแลกระเพาะปัสสาวะให้ว่างเพื่อป้องกันภาวะมดลูกรัดตัวได้ไม่ดี<br><br><strong>เหตุผล:</strong> เพราะการช่วยเหลือสามารถปฏิบัติได้ดังนี้ สวนปัสสาวะถ้ามดลูกหดรัดตัวไม่ดีคลึงมดลุกเพื่อกระตุ้นการหดรัดตัว เมื่อมดลูกรัดตัวดี รกมีการลอกตัวบางส่วน ทำคลอดรกโดยใช้วิธี controllied cord traction ถ้ารกยังไม่ลอกตัวเลือดออกมาก เตรียมมารดาเพื่อทำการเลี้ยงรก โดยปกติต้องดมยาสลบและผู้ทำสวมถุงมือยาวที่นิ่งแล้วสำหรับล้วงรกใช้มือหนึ่งจับมดลูกทางหน้าท้องไว้ อีกมือหนึ่งสอดตามสายสะดือเข้าไปหาขอบรก หงายมือขึ้นค่อยๆเซาะรกลอก เมื่อนกลอกหมดตัว ค่อยๆดึงรกออกมา หลังรกคลอดแล้วกระตุ้นให้มดลึกบีบรัดตัว ไล่ก้อนเลือดแพทย์อาจใช้ยากระตุ้นการหดรัดตัวของมดลูก สังเกตการณ์ไหลของเลือดทางช่องคลอด (จากการพยาบาลสูติศาสตร์ เล่ม 1. วรรณรัตน์ จงเจริญยานนท์ และคณะ, วิชาการ สถาบันพระบรมราชชนก, 2548)"
+            },
+            {
+                id: 12,
+                text: "ข้อ 12. ทารกแรกคลอดร้องเสียงดัง ปลายมือปลายเท้าเขียว เคลื่อนไหวแขนขาได้ดี Apgar Score กี่คะแนน",
+                choices: [
+                    { id: 1, text: "7 คะแนน" },
+                    { id: 2, text: "8 คะแนน" },
+                    { id: 3, text: "9 คะแนน" },
+                    { id: 4, text: "10 คะแนน" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> 9 คะแนน<br><br><strong>เหตุผล:</strong> เนื่องจากหักคะแนนสีผิวเพียง 1 คะแนน ส่วนด้านอื่นๆ ไม่ถูกหักคะแนน (จากหนังสือสาระทบทวนการผดุงครรภ์ การพยาบาลมารดาและทารก พิมพ์ครั้งที่ 3 หน้า 122)"
+            },
+            {
+                id: 13,
+                text: "ข้อ 13. เด็กหญิงแดงแรกเกิด พบขาข้างซ้ายสั้นกว่าขาข้างขวา เมื่อให้นอนหงายจับขา 2 ข้างกางออก งอสะโพกเป็นมุมฉาก ท่านจะมีความรู้สึกว่ามีเสียงดังคลิก ท่านคิดว่าเด็กหญิงแดงมีความผิดปกติในข้อใด",
+                choices: [
+                    { id: 1, text: "กระดูกโคนขาหลุดจากเบ้าสะโพก" },
+                    { id: 2, text: "เท้าผิดรูป" },
+                    { id: 3, text: "เอ็นอักเสบ" },
+                    { id: 4, text: "กระดูกขายาวไม่เท่ากัน" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> กระดูกโคนขาหลุดจากเบ้าสะโพก<br><br><strong>เหตุผล:</strong> การตรวจข้อสะโพกโดยการดูความยาวของขา 2 ข้างเมื่อทารกนอนหงายเหยียดขา ปกติต้องยาวเท่ากัน หากไม่เท่ากันแสดงว่าข้อสะโพกของขาข้างที่สั้นหลุด (จากหนังสือการประเมินภาวะสุขภาพทารกแรกเกิด พ.ศ. 2548)"
+            },
+            {
+                id: 14,
+                text: "ข้อ 14. ทารกในครรภ์อายุ 8 สัปดาห์ มีลักษณะอย่างไร",
+                choices: [
+                    { id: 1, text: "ขนอ่อน" },
+                    { id: 2, text: "แยกเพศ" },
+                    { id: 3, text: "มีการสร้างอวัยวะ เช่น หัวใจ ตับ จมูก ตา" },
+                    { id: 4, text: "เริ่มแบ่งชั้น ยังไม่มีการสร้าง" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> มีการสร้างอวัยวะ เช่น หัวใจ ตับ จมูก ตา<br><br><strong>เหตุผล:</strong> สัปดาห์ที่ 8 ตัวอ่อนจะมีความยาวประมาณ 2.5-3 ซม. หนัก 3 กรัม ใบหน้าจะมีลักษณะชัดเจนมากขึ้น มีส่วนของตา หู จมูก แขน และขาชัดเจน นิ้วมือและนิ้วเท้าแยกออกจากกันได้ เริ่มมีการสร้างอวัยวะสืบพันธุ์ภายนอก แต่ยังแยกเพศไม่ได้ สายสะดือเจริญสมบูรณ์ขึ้น โดยมีระบบไหลเวียนเลือดผ่านสายสะดือ กระดูกยาว เริ่มมีการเจริญและกล้ามเนื้อมัดใหญ่เริ่มมีการหดรัดตัว ทารกสามารถเคลื่อนไหวได้ (จากสาระทบทวน วิชาการพยาบาลมารดาและทารก พิมพ์ครั้งที่ 3 หน้า 159)"
+            },
+            {
+                id: 15,
+                text: "ข้อ 15. คำแนะนำการนับจำนวนเด็กดิ้น วิธีใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "ระยะเวลาที่ทารกดิ้นครบ 10 ครั้ง ไม่ควรใช้เวลาเกิน 12 ชม." },
+                    { id: 2, text: "ภายหลังทานอาหาร 1 ชั่วโมง ถ้าทารกดิ้นน้อยกว่า 3 ครั้ง ให้รีบมาพบแพทย์" },
+                    { id: 3, text: "ให้นับการดิ้นของทารกวันละ 3 ครั้ง ครั้งละ 1 ชั่วโมงหลังอาหารและนำจำนวนครั้งที่นับได้มารวมกันถ้าได้น้อยกว่า 10 ครั้งถือว่าผิดปกติ" },
+                    { id: 4, text: "นับจำนวนเด็กดิ้นต่อเนื่องไปจนครบ 10 ครั้ง ถ้าครบ 4 ชั่วโมงทารกดิ้นไม่ถึง 10 ครั้งถือว่าผิดปกติ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> ระยะเวลาที่ทารกดิ้นครบ 10 ครั้ง ไม่ควรใช้เวลาเกิน 12 ชม.<br><br><strong>เหตุผล:</strong> เป็นวิธีการนับเด็กดิ้นของ Pearson ซึ่งใช้ข้อมูลการดิ้นของทารกใน 12 ชั่วโมงรวมกันจะต้องไม่น้อยกว่า 10 ครั้ง (จากสาระทบทวน วิชาการผดุงครรภ์การพยาบาลมารดาและทารกพิมพ์ครั้งที่ 3 หน้า 247)"
+            },
+            {
+                id: 16,
+                text: "ข้อ 16. การตรวจวินิจฉัยทารกในครรภ์วิธีใดที่เสี่ยงต่อการเกิดอันตรายของทารกมากที่สุด",
+                choices: [
+                    { id: 1, text: "การเก็บชิ้นเนื้อรกส่งตรวจ" },
+                    { id: 2, text: "การเก็บน้ำคร่ำส่งตรวจ" },
+                    { id: 3, text: "การเจาะเลือดจากสายสะดือทารก" },
+                    { id: 4, text: "การใช้กล้องส่องทารก" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> การใช้กล้องส่องทารก<br><br><strong>เหตุผล:</strong> การใช้กล้องส่องดูลักษณะทารกในครรภ์จะต้องใช้กล้องส่องผ่านผนังหน้าท้องเข้าไปในถุงน้ำคร่ำจึงมีความเสี่ยงต่อรกลอกตัวก่อนกำหนดการคลอดก่อนกำหนด น้ำคร่ำรั่วซึมเรื้อรังและทำให้อันตรายของทารกสูงมากกว่าวิธีอื่นๆ (จากสาระทบทวน วิชาการผดุงครรภ์การพยาบาลมารดาและทารกพิมพ์ครั้งที่ 3 หน้า 247)"
+            },
+            {
+                id: 17,
+                text: "ข้อ 17. การประเมินภาวะสุขภาพของทารกในครรภ์วิธีใดมีวัตถุประสงค์เพื่อตรวจสอบการทำงานของระบบประสาทของทารก",
+                choices: [
+                    { id: 1, text: "Fetal biophysical profile" },
+                    { id: 2, text: "Amniocentesis" },
+                    { id: 3, text: "Cordocentesis" },
+                    { id: 4, text: "Chroionic villi sampling" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> Fetal biophysical profile<br><br><strong>เหตุผล:</strong> วิธี Fetal biophysical profile เป็นการประเมิน biophysical activity 4 อย่างได้แก่ การหายใจ, การเคลื่อนไหว, แรงตึงตัวของกล้ามเนื้อ, อัตราการเต้นของหัวใจ ซึ่งควบคุมสมองส่วนกลาง ร่วมกับการวัดปริมาณน้ำคร่ำและการแก่ของรก (จากสาระทบทวน วิชาการผดุงครรภ์การพยาบาลมารดาและทารกพิมพ์ครั้งที่ 3 หน้า 247)"
+            },
+            {
+                id: 18,
+                text: "ข้อ 18. การประเมินภาวะสุขภาพทารกในครรภ์ด้วยวิธี Non Stress Test เป็นการประเมินในเรื่องใด",
+                choices: [
+                    { id: 1, text: "ความสมบูรณ์ของปอดทารกในการสร้างสาร lecithin และ sphingomyelin" },
+                    { id: 2, text: "การเต้นของหัวใจที่เพิ่มขึ้น 15 ครั้งต่อนาที ในขณะที่ทารกมีการเคลื่อนไหว" },
+                    { id: 3, text: "การทำงานของร่างกายที่ควบคุมด้วยสมองส่วนกลางร่วมกับการวัดปริมาณน้ำคร่ำ" },
+                    { id: 4, text: "การตรวจวัดระดับสาร Alpha-fetoprotein และความผิดปกติของ neural tube" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2.</strong> การเต้นของหัวใจที่เพิ่มขึ้น 15 ครั้งต่อนาที ในขณะที่ทารกมีการเคลื่อนไหว<br><br><strong>เหตุผล:</strong> หลักการของ Non Stress Test คือเมื่อทารกเคลื่อนไหวหัวใจของทารกจะเต้นเร็วขึ้นแต่ถ้าหากทารกที่มีการขาดออกซิเจนจะทำให้หัวใจเต้นช้าลง (จากสาระทบทวน วิชาการผดุงครรภ์การพยาบาลมารดาและทารกพิมพ์ครั้งที่ 3 หน้า 247)"
+            },
+            {
+                id: 19,
+                text: "ข้อ 19. ขณะให้ยา MgSO4 พยาบาลควรสังเกตและบันทึกอาการอะไรบ้าง",
+                choices: [
+                    { id: 1, text: "BP, PR, I/O, DTR" },
+                    { id: 2, text: "BP, PR, I/O" },
+                    { id: 3, text: "RR, I/O, DTR, SGOT" },
+                    { id: 4, text: "DTR, SGOT, Hct, Urine output" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> BP, PR, I/O, DTR<br><br><strong>เหตุผล:</strong> ดูแลการเปลี่ยนแปลงความดัน การหายใจ การทำงานของไต เพราะยาจะขับออกทางไตและประเมิน reflex เพราะยามีฤทธิ์กด CNS (จากหนังสือสาระทบทวนการผดุงครรภ์ การพยาบาลมารดาและทารก พ.ศ. 2549)"
+            },
+            {
+                id: 20,
+                text: "ข้อ 20. MgSO4 มีผลต่อทารกในครรภ์อย่างไร",
+                choices: [
+                    { id: 1, text: "ทำให้ทารกขาดออกซิเจน เขียว ไม่หายใจ" },
+                    { id: 2, text: "Activity ไม่ดี" },
+                    { id: 3, text: "ซึม ไม่ยอมดูดนม" },
+                    { id: 4, text: "reflex หายไป" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2.</strong> Activity ไม่ดี<br><br><strong>เหตุผล:</strong> ยา MgSO4 ทำให้ทารกดิ้นน้อยลง (จากหนังสือการพยาบาลสูติศาสตร์เล่ม 3 พ.ศ. 2548)"
+            },
+            {
+                id: 21,
+                text: "ข้อ 21. ข้อไม่ใช้ภาวะแทรกซ้อนของการให้ยายับยั้งการคลอด",
+                choices: [
+                    { id: 1, text: "มารดาและทารกหัวใจเต้นเร็ว" },
+                    { id: 2, text: "คลื่นไส้ อาเจียน ปวดศีรษะ" },
+                    { id: 3, text: "BP ต่ำ หายใจตื้น" },
+                    { id: 4, text: "ความเข้มข้นของน้ำตาลต่ำ" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2.</strong> คลื่นไส้ อาเจียน ปวดศีรษะ<br><br><strong>เหตุผล:</strong> คลื่นไส้ อาเจียน ปวดศีรษะ"
+            },
+            {
+                id: 22,
+                text: "ข้อ 22. มารดาเจ็บครรภ์ก่อนกำหนด รายใดไม่ให้ยับยั้งการคลอด",
+                choices: [
+                    { id: 1, text: "HT รุนแรง" },
+                    { id: 2, text: "ทารกตายในครรภ์" },
+                    { id: 3, text: "น้ำหล่อเด็กยังอยู่" },
+                    { id: 4, text: "รกเกาะต่ำ" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2.</strong> ทารกตายในครรภ์<br><br><strong>เหตุผล:</strong> ทารกตายในครรภ์"
+            },
+            {
+                id: 23,
+                text: "ข้อ 23. มารดาครรภ์แรก ทารกตายในครรภ์ หลังคลอด 4 วัน เต้านมคัดตึง มีน้ำนมไหลซึมตลอด ควรให้การพยาบาลอย่างไร",
+                choices: [
+                    { id: 1, text: "นวดเต้านม บีบน้ำนมทิ้ง" },
+                    { id: 2, text: "บีบน้ำนมทิ้ง ให้ยาแก้ปวด" },
+                    { id: 3, text: "ประคบร้อนสลับเย็น บีบน้ำนมทิ้ง" },
+                    { id: 4, text: "สวมเสื้อยกทรงคับๆ ให้ยาแก้ปวด" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> สวมเสื้อยกทรงคับๆ ให้ยาแก้ปวด<br><br><strong>เหตุผล:</strong> เพราะมารดาที่ทารกตายในครรภ์ ภายหลังคลอดห้ามกระทำการใดๆ ที่เป็นการกระตุ้นเต้านมเด็ดขาดเพราะจะเป็นการไปกระตุ้นการสร้างและหลั่งของน้ำนม (จากการพยาบาลสูติศาสตร์ เล่ม 1. วรรณรัตน์ จงเจริญยานนท์ และคณะ, โครงการสวัสดิการวิชาการ สถาบันพระบรมราชชนก, 2548)"
+            },
+            {
+                id: 24,
+                text: "ข้อ 24. ข้อใดหมายถึงทารกตายในครรภ์ในระยะ Early fetal death",
+                choices: [
+                    { id: 1, text: "การตายของทารกก่อนการคลอด" },
+                    { id: 2, text: "การแท้งที่มีอายุครรภ์น้อยกว่า 20 สัปดาห์" },
+                    { id: 3, text: "การตายของทารกอายุ 18 สัปดาห์ ในครรภ์มารดา" },
+                    { id: 4, text: "การคลอดทารกที่ไม่หายใจและไม่มีการเต้นของหัวใจ" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> การตายของทารกอายุ 18 สัปดาห์ ในครรภ์มารดา<br><br><strong>เหตุผล:</strong> เพราะการตายของทารกก่อนคลอดหรือทารกตายในครรภ์ แบ่งเป็น Early fetal death คือ ตายก่อน 20 สัปดาห์ Intermediate fetal death คือ ตายระหว่าง 20-28 สัปดาห์ และ Late fetal death คือ ตายตั้งแต่ 28 สัปดาห์ขึ้นไป (จากการพยาบาลสูติศาสตร์ เล่ม 1. วรรณรัตน์ จงเจริญยานนท์ และคณะ, โครงการสวัสดิการวิชาการ สถาบันพระบรมราชชนก, 2548)"
+            },
+            {
+                id: 25,
+                text: "ข้อ 25. มารดาอายุ 35 ปี อยากมีบุตรมาก ประจำเดือนมาไม่สม่ำเสมอ มีเพศสัมพันธ์ 1 ครั้ง 1 สัปดาห์ จะแนะนำอย่างไร",
+                choices: [
+                    { id: 1, text: "ให้มีเพศสัมพันธ์บ่อยๆครั้ง" },
+                    { id: 2, text: "ให้บันทึกการมีประจำเดือน 3 เดือน ก่อนพบแพทย์" },
+                    { id: 3, text: "ให้พบแพทย์เมื่อการตกไข่ที่แน่นอน" },
+                    { id: 4, text: "ให้รับประทานยาบำรุง" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2.</strong> ให้บันทึกการมีประจำเดือน 3 เดือน ก่อนพบแพทย์<br><br><strong>เหตุผล:</strong> ปัจจัยของการมีบุตรยากในฝ่ายหญิงที่สำคัญคือ ความผิดปกติของท่อนำไข่ รังไข่ และภาวะที่มีเยื่อบุโพรงมดลูกเจริญผิดที่ในอุ้งเชิงกราน (จากหนังสือการพยาบาลสูติศาสตร์ เล่ม 1 หน้า 130 )"
+            },
+            {
+                id: 26,
+                text: "ข้อ 26. นักเรียนอายุ 17 ปี มีความสัมพันธ์กับเพื่อนชายจนตั้งครรภ์ หลังคลอดจึงตัดสินใจบอกบิดามารดา",
+                choices: [
+                    { id: 1, text: "มีการปรับตัวต่อการเป็นมารดา" },
+                    { id: 2, text: "ไม่สามารถปรับตัวเข้ากับครอบครัวใหม่ได้" },
+                    { id: 3, text: "มีปัญหากับครอบครัวเดิม" },
+                    { id: 4, text: "หาที่พึ่งทางใจ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> มีการปรับตัวต่อการเป็นมารดา<br><br><strong>เหตุผล:</strong> บทบาทของสมาชิกแต่ละคนมีความสอดคล้องกัน และช่วยเสริมบทบาทซึ่งกันและกัน เช่น ในการตอบสนองความต้องการของคู่สามี ภรรยา ต้องสอดคล้องไม่ขัดแย้งกันต่างแสดงบทบาทเพื่อให้อีกฝ่ายได้รับความพึงพอใจ ไม่ว่าฝ่ายใดฝ่ายหนึ่งจะเป็นสามี, ภรรยาหรือเป็นบิดามารดาหรือบุตร ฯลฯ โดยแต่ละคู่บทบาทมีการต้องการตอบสนอง จากคู่บทบาทที่สอดคล้องกัน (จากหนังสือการพยาบาลสูติศาสตร์ เล่ม 1 หน้า 31)"
+            },
+            {
+                id: 27,
+                text: "ข้อ 27. ภาวะในข้อใดมักไม่พบในหญิงตั้งครรภ์ที่มีภาวะ Hyperemesis gravidarum",
+                choices: [
+                    { id: 1, text: "Dehydration" },
+                    { id: 2, text: "Hypokalemia" },
+                    { id: 3, text: "Metabolic alkalosis" },
+                    { id: 4, text: "Electrolyte imbalance" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> Metabolic alkalosis<br><br><strong>เหตุผล:</strong> เนื่องจากหญิงตั้งครรภ์ที่มีภาวะ Hyperemesis Gravidarum ที่มีอาการรุนแรงจะมีภาวะขาดน้ำ ทำให้ความสมดุลของเกลือแร่เสียไป จะพบภาวะโปตัสเซียมต่ำในเลือด และภาวะเลือดเป็นกรด (จากหนังสือสาระทบทวนการผดุงครรภ์ การพยาบาลมารดาและทารก หน้า 161)"
+            },
+            {
+                id: 28,
+                text: "ข้อ 28. สถานการณ์ หญิงตั้งครรภ์แรก อายุครรภ์ 35 สัปดาห์ น้ำหนักเพิ่ม 1.5 กก. / สป. ปวดศีรษะ BP= 170/110 mmHg. Urine albumin = +3 แพทย์รับไว้ใน รพ. และให้ 50% MgSO4 20 cc. M ทุก 4 ชม. On Ringer lactate 1000 cc. V 120 cc. / hr. หญิงตั้งครรภ์รายนี้มีสภาวะใด",
+                choices: [
+                    { id: 1, text: "Pre-eclampsia" },
+                    { id: 2, text: "Severe Pre-eclampsia" },
+                    { id: 3, text: "Chronic hypertension" },
+                    { id: 4, text: "Transient hypertension" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2.</strong> Severe Pre-eclampsia<br><br><strong>เหตุผล:</strong> เนื่องจากมีข้อมูลที่เป็นปัจจัยเสี่ยงคือ ตั้งครรภ์แรก น้ำหนักเพิ่มมากกว่า 0.5 กก. / สัปดาห์ ปวดศีรษะ ความดันโลหิตสูงกว่า 160/110 มม.ปรอท. albumin 3+ ถ้าความดันโลหิตต่ำกว่า 160/110 มม.ปรอท albumin < 3+ เป็น Pre-eclampsia ถ้าความดันโลหิตสูงก่อนอายุครรภ์ 20 สป. เป็น Chronic hypertension Transient hypertension เป็นความดันโลหิตที่สูงเกิดหลังไตรมาสที่สองไม่มีผลเสียต่อการตั้งครรภ์ จะหายไปหลังคลอด (จากหนังสือสาระทบทวนการผดุงครรภ์ การพยาบาลมารดาและทารก หน้า 161)"
+            },
+            {
+                id: 29,
+                text: "ข้อ 29. ภาวะแทรกซ้อนที่สำคัญของครรภ์แฝดคือข้อต่อไปนี้ ยกเว้นข้อใด",
+                choices: [
+                    { id: 1, text: "Postterm" },
+                    { id: 2, text: "Prolapsed cord" },
+                    { id: 3, text: "Post partum hemorrhage" },
+                    { id: 4, text: "Premature rupture of membrane" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> Postterm<br><br><strong>เหตุผล:</strong> เนื่องจากครรภ์แฝดน้ำ มักมีภาวะแทรกซ้อนคือคลอดก่อนกำหนด เนื่องจากปริมาณน้ำมาก ทำให้ความดันภายในโพรงมดลูกสูง ทำให้ถุงน้ำแตกก่อนกำหนด ทำให้กระตุ้นให้เจ็บครรภ์คลอดก่อนกำหนด และอาจเกิดสายสะดืออ้อยได้ภายหลังถุงน้ำแตก ส่วนการตกเลือดหลังคลอดเป็นภาวะแทรกซ้อนที่พบได้บ่อย หดรัดตัวไม่ดี (จากหนังสือสาระทบทวนการผดุงครรภ์ การพยาบาลมารดาและทารก หน้า 162)"
+            },
+            {
+                id: 30,
+                text: "ข้อ 30. ครรภ์แฝดในข้อใดต่อไปนี้ ควรเตรียมเพื่อผ่าตัดคลอดทางหน้าท้อง",
+                choices: [
+                    { id: 1, text: "แฝดพี่ท่าหัว แฝดน้องท่ากัน" },
+                    { id: 2, text: "แฝดพี่ท่ากัน แฝดน้องท่าหัว" },
+                    { id: 3, text: "แฝดพี่ท่าหัว แฝดน้องท่าหัว" },
+                    { id: 4, text: "แฝดพี่ท่าหัว แฝดน้องท่าขวาง" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> แฝดพี่ท่าหัว แฝดน้องท่ากัน<br><br><strong>เหตุผล:</strong> เนื่องจากแฝดพี่ท่าหัว แฝดน้องท่ากัน จะไม่สามารถคลอดทางช่องคลอดได้ เนื่องจากเป็น Locked twins (จากหนังสือสาระทบทวนการผดุงครรภ์ การพยาบาลมารดาและทารก หน้า 162)"
+            },
+            {
+                id: 31,
+                text: "ข้อ 31. มารดาในข้อใดที่มีภาวะเสี่ยงสูงต่อการคลอดบุตร",
+                choices: [
+                    { id: 1, text: "ภรรยาเป็นโรคหัวใจพิการแต่กำเนิด" },
+                    { id: 2, text: "ภรรยาเป็นโรคไวรัสตับอักเสบ" },
+                    { id: 3, text: "ภรรยาและสามีเป็นเบาหวานชนิดเอ" },
+                    { id: 4, text: "ภรรยาและสามีเป็นทาลัสซีเมีย" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> ภรรยาเป็นโรคหัวใจพิการแต่กำเนิด<br><br><strong>เหตุผล:</strong> เพราะการเบ่งคลอดเป็นการเพิ่ม Cardiac output มากขึ้น หลังรกคลอดเสี่ยงต่อกวาย เนื่องจากเลือดไหลเวียนกลับหัวใจอย่างรวดเร็ว (จากสาระทบทวน วิชาการพยาบาลมารดาและทารก พิมพ์ครั้งที่ 3 หน้า 30)"
+            },
+            {
+                id: 32,
+                text: "ข้อ 32. บิดามารดา เป็น Thalassemia trait เมื่อบุตรจะมีโอกาสเป็นอย่างไร",
+                choices: [
+                    { id: 1, text: "เป็นพาหะ 50% เป็นโรค 50%" },
+                    { id: 2, text: "เป็นพาหะ 25% เป็นโรค 50% ปกติ 25 %" },
+                    { id: 3, text: "เป็นพาหะ 50% เป็นโรค 25% ปกติ 25%" },
+                    { id: 4, text: "เป็นพาหะ 25% เป็นโรค 50% เป็นโรค 25%" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> เป็นพาหะ 50% เป็นโรค 25% ปกติ 25%<br><br><strong>เหตุผล:</strong> ถ้าบิดาและมารดา เป็น Thalassemia trait บุตรมีโอกาสเป็นโรคได้ 1 คน ใน 4 คน เป็นพาหะ 2 คน ใน 4 คน และปกติ 1 คน ใน 4 คน (จากหนังสือการพยาบาลสูติศาสตร์ เล่ม 3. วรรณรัตน์ จงเจริญยานนท์ และคณะ โครงการสวัสดิการวิชาการ สถาบันพระบรมราชชนก. 2548, หน้า 49)"
+            },
+            {
+                id: 33,
+                text: "ข้อ 33. สถานการณ์ หญิงตั้งครรภ์แรกอายุ 18 ปี ให้ประวัติว่าเจ็บคอ เป็นไข้หวัดบ่อยๆ เป็นๆ หายๆ มาตั้งแต่เด็ก และมี migratory joint pain ต่อมาหายใจเหนื่อยหอบ หัวใจเต้นเร็ว ขณะนี้อายุครรภ์ 32 สัปดาห์ พบว่าขณะพักไม่มีอาการผิดปกติ แต่เมื่อเดินขึ้นบันไดจะเหนื่อยหอบ หายใจลำบาก และเจ็บหน้าอก ฟัง HR=100 ครั้ง/นาที มี murmur จากสถานการณ์หญิงตั้งครรภ์รายนี้เป็นโรคหัวใจระดับใด",
+                choices: [
+                    { id: 1, text: "ระดับ 1" },
+                    { id: 2, text: "ระดับ 2" },
+                    { id: 3, text: "ระดับ 3" },
+                    { id: 4, text: "ระดับ 4" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> ระดับ 3<br><br><strong>เหตุผล:</strong> เนื่องจากหญิงตั้งครรภ์ขณะพักไม่มีอาการ แต่เมื่อเดินขึ้นบันไดจะเหนื่อยหอบ (จากหนังสือสาระทบทวนการผดุงครรภ์ การพยาบาลมารดาและทารก หน้า 206)"
+            },
+            {
+                id: 34,
+                text: "ข้อ 34. สถานการณ์ หญิงตั้งครรภ์ อายุ 30 ปี อายุครรภ์ 28 สัปดาห์ มาตรวจครรภ์เป็นครั้งแรก ให้ประวัติว่าเริ่มเป็นเบาหวาน เมื่ออายุ 19 ปี ตรวจ FBS ได้ 120 mg/dl จากสถานการณ์ หญิงตั้งครรภ์รายนี้เป็นเบาหวาน class ใด",
+                choices: [
+                    { id: 1, text: "Class A" },
+                    { id: 2, text: "Class B" },
+                    { id: 3, text: "Class C" },
+                    { id: 4, text: "Class D" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> Class C<br><br><strong>เหตุผล:</strong> เนื่องจากเริ่มเป็นเบาหวานเมื่ออายุ 19 ปี (จากหนังสือสาระทบทวนการผดุงครรภ์ การพยาบาลมารดาและทารก หน้า 207)"
+            },
+            {
+                id: 35,
+                text: "ข้อ 35. โรคระบบทางเดินปัสสาวะ โรคใดที่มีอันตรายต่อการตั้งครรภ์มากที่สุด",
+                choices: [
+                    { id: 1, text: "UTI" },
+                    { id: 2, text: "ABU" },
+                    { id: 3, text: "Acute cystitis" },
+                    { id: 4, text: "Acute pyelonephritis" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> Acute pyelonephritis<br><br><strong>เหตุผล:</strong> เนื่องจาก Acute pyelonephritis มักเกิดจากเชื้อ E.coli ซึ่งมักจะสร้าง Endotoxin ที่จะกระตุ้นให้ร่างกายเกิดภาวะอื่นตามมา เช่น กระตุ้น Macrophage ให้หลั่งสาร Cytokines ซึ่งมีผลทำให้สมองส่วน Hypothalamus ที่ควบคุมอุณหภูมิร่างกายเสียไป ทำอันตรายต่อถุงลมทำให้ Permeability เสียไป เกิดภาวะ Respiratory Insuffiency, Pulmonary edema และ ARDS ได้ ทำให้ RBC แตกตัวในหลอดเลือด เกิดภาวะโลหิตจางเฉียบพลัน และทำให้เกร็ดเลือดต่ำ และ Sepsis Shock ได้ (จากหนังสือสาระทบทวนการผดุงครรภ์ การพยาบาลมารดาและทารก หน้า 209)"
+            },
+            {
+                id: 36,
+                text: "ข้อ 36. ข้อใด ไม่ใช่ สาเหตุของการเกิดโรคระบบทางเดินปัสสาวะ",
+                choices: [
+                    { id: 1, text: "ขนาดของมดลูกโตขึ้นไปเบียดให้ท่อไตเดินผิดที่" },
+                    { id: 2, text: "ขนาดของมดลูกโตขึ้นไปกดกระเพาะปัสสาวะ" },
+                    { id: 3, text: "ขนาดของมดลูกโตขึ้นไปกดทับท่อทางเดินปัสสาวะ" },
+                    { id: 4, text: "ฮอร์โมน Progesterone ทำให้การบีบตัวของท่อไตลดลง" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> ขนาดของมดลูกโตขึ้นไปเบียดให้ท่อไตเดินผิดที่<br><br><strong>เหตุผล:</strong> เนื่องจากขนาดมดลุกโตขึ้น ไปเบียดท่อไต ทำให้การไหลของปัสสาวะไม่สะดวกแต่ไม่มีผลทำให้ท่อไตสั้นลง (จากระทบทวนการผดุงครรภ์ การพยาบาลมารดาและทารก หน้า 210)"
+            },
+            {
+                id: 37,
+                text: "ข้อ 37. หญิงตั้งครรภ์แรก อายุครรภ์ 11 สัปดาห์ ปวดท้อง มีเลือดออกทางช่องคลอด ตรวจภายใน Os closed Ultrasound พบ Fetal heart beat หญิงตั้งครรภ์รายนี้เกิดภาวะในข้อใด",
+                choices: [
+                    { id: 1, text: "Threatened abortion" },
+                    { id: 2, text: "Incomplete abortion" },
+                    { id: 3, text: "Inevitable abortion" },
+                    { id: 4, text: "Missed abortion" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> Threatened abortion<br><br><strong>เหตุผล:</strong> เพราะถ้าเป็น Inevitable abortion ปากมดลูกจะต้องเปิดหรือถุงน้ำคร่ำแตก ทารกอาจจะมีชีวิตหรือไม่ก็ได้ ส่วน Incomplete abortion เป็นการแท้งที่มีบางส่วนของทารกหลุดออกมา ซึ่งทำให้เสี่ยงต่อการตกเลือด สำหรับ Missed abortion คือการที่มีการแท้งแต่ยังคงค้างอยู่ในโพรงมดลูกอย่างน้อย 3 สัปดาห์ (จากการพยาบาลสูติศาสตร์ เล่ม 1. วรรณรัตน์ จงเจริญยานนท์ และคณะ, โครงการสวัสดิการวิชาการ สถาบันพระบรมราชชนก, 2548)"
+            },
+            {
+                id: 38,
+                text: "ข้อ 38. คำแนะนำที่ให้กับหญิงตั้งครรภ์ไข่ปลาอุก มีดังต่อไปนี้ ยกเว้นข้อใด",
+                choices: [
+                    { id: 1, text: "แนะนำให้ตัดมดลูก เพื่อป้องกันกลายเป็นมะเร็ง" },
+                    { id: 2, text: "สังเกตอาการเลือดออกผิดปกติทางช่องคลอด" },
+                    { id: 3, text: "มาตรวจร่างกายตามนัด" },
+                    { id: 4, text: "แนะนำให้คุมกำเนิดอย่างน้อย 1 ปี" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> แนะนำให้ตัดมดลูก เพื่อป้องกันกลายเป็นมะเร็ง<br><br><strong>เหตุผล:</strong> เพราะเน้นให้หญิงตั้งครรภ์มาตรวจร่างกายตามนัด เพื่อดูระดับ HCG เนื่องจากอาจกลายเป็นมะเร็งได้ และควรคุมกำเนิดอย่างน้อย 1 ปี เพื่อไม่ให้สับสนว่า HCG ที่สูงขึ้นเป็นเนื่องจากการตั้งครรภ์หรือกลายเป็นมะเร็ง สำหรับการตัดมดลูกจะทำในรายที่มีบุตรเพียงพอแล้ว (ละเอียด แจ่มจันทร์และสุรี ขันธรักษวงศ์. สาระทบทวน วิชาการพยาบาลมารดาและทารก. พิมพ์ครั้งที่ 3.กรุงเทพมหานคร: บริษัทระกา พาพยาทอง จำกัด, 2549, 164-168)"
+            },
+            {
+                id: 39,
+                text: "ข้อ 39. อาการใดต่อไปนี้ แสดงถึงการตั้งครรภ์นอกมดลูกได้ชัดเจนที่สุด",
+                choices: [
+                    { id: 1, text: "มีเลือดออกผิดปกติจากโพรงมดลูกภายหลังการขาดระดู" },
+                    { id: 2, text: "ปวดท้องน้อยรุนแรง กดเจ็บบริเวณปากมดลูก" },
+                    { id: 3, text: "ทำ Culdocentesis ได้เลือดไม่แข็งตัว" },
+                    { id: 4, text: "Ultrasound ไม่พบ Gestational sac" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> ทำ Culdocentesis ได้เลือดไม่แข็งตัว<br><br><strong>เหตุผล:</strong> เพราะการเจาะ Culdocentesis ถ้าได้เลือดแสดงว่า มีการแตกของท่อรังไข่แล้วเลือดไปขังในช่องท้องถือเป็นภาวะวิกฤตที่ต้องรีบให้การช่วยเหลือ (จากการพยาบาลสูติศาสตร์ เล่ม 1. วรรณรัตน์ จงเจริญยานนท์ และคณะ, โครงการสวัสดิการวิชาการ สถาบันพระบรมราชชนก, 2548)"
+            },
+            {
+                id: 40,
+                text: "ข้อ 40. หญิงตั้งครรภ์หลัง อายุครรภ์ 34 สัปดาห์ มีอาการเจ็บครรภ์มาก มดลูกแข็งตึง กดเจ็บ มีเลือดออกทางช่องคลอดเล็กน้อย FHS = 110 ครั้ง/นาที หน้ามืด ใจสั่น BP = 100/60 mmHg ชีพจร 90 ครั้ง/นาที ผู้คลอดรายนี้อยู่ในภาวะใด",
+                choices: [
+                    { id: 1, text: "Abruptio placenta" },
+                    { id: 2, text: "Placenta previa" },
+                    { id: 3, text: "Uterine rupture" },
+                    { id: 4, text: "Preterm labour" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> Abruptio placenta<br><br><strong>เหตุผล:</strong> ในรายที่รกลอกตัวก่อนกำหนด จะมีเลือดออกทางช่องคลอด มดลูกมีการหดรัดตัว ส่วนปริมาณเลือดที่ออกอาจไม่สัมพันธ์กับอาการช็อคได้ เนื่องจากอาจปืนชนิด Concealed Haemorrhage คือเลือดออกและขังอยู่ในโพรงมดลูก สำหรับรกเกาะต่ำจะให้ประวัติว่ามีเลือดออกแต่ไม่เจ็บครรภ์ (จากการพยาบาลสูติศาสตร์ เล่ม 1. วรรณรัตน์ จงเจริญยานนท์ และคณะ, โครงการสวัสดิการวิชาการ สถาบันพระบรมราชชนก, 2548)"
+            }
+        ];
+
+        let currentIndex = 0;
+        let answeredState = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        let totalSeconds = 0;
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            
+            totalSeconds = 0;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                totalSeconds++;
+                updateTimerDisplay();
+            }, 1000);
+            
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const sec = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${min}:${sec}`;
+        }
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            const userAns = answeredState[index];
+            
+            document.getElementById('current-q').innerText = index + 1;
+            document.getElementById('total-q').innerText = questions.length;
+            document.getElementById('progress-bar').style.width = ((index + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').innerText = q.text;
+            
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            q.choices.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full bg-white border border-slate-200 rounded-lg p-4 text-left group relative shadow-sm hover:border-cyan-400';
+                
+                const isCorrect = (q.correct === c.id);
+                if (userAns !== null) {
+                    if (isCorrect) btn.classList.add('correct');
+                    else if (c.id === userAns) btn.classList.add('wrong');
+                    else btn.classList.add('opacity-60');
+                    btn.disabled = true;
+                } else {
+                    btn.onclick = () => { answeredState[index] = c.id; renderQuestion(index); };
+                }
+
+                btn.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ${userAns !== null && isCorrect ? 'correct-mark' : (userAns === c.id && !isCorrect ? 'wrong-mark' : '')}">${c.id}</div>
+                        <span class="text-slate-700 text-sm mt-0.5">${c.text}</span>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+
+            if (userAns !== null && q.explanation) {
+                expBox.classList.remove('hidden');
+                document.getElementById('explanation-content').innerHTML = q.explanation;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            const nextText = document.getElementById('next-text');
+            const nextIcon = document.getElementById('next-icon');
+            if (index === questions.length - 1) {
+                nextText.innerText = "ส่งข้อสอบ";
+                nextIcon.style.display = 'none';
+                nextBtn.onclick = finishQuiz;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-emerald-500 text-white font-bold hover:bg-emerald-600 transition-all flex items-center justify-center gap-2 shadow-md";
+            } else {
+                nextText.innerText = "ถัดไป";
+                nextIcon.style.display = 'block';
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-cyan-600 text-white font-bold hover:bg-cyan-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-cyan-200 font-bold";
+            }
+
+            document.getElementById('jump-select').value = index;
+            document.getElementById('content-area').scrollTop = 0;
+        }
+
+        function nextQuestion() { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(currentIndex); } }
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(currentIndex); } }
+        function jumpToQuestion(val) { if(val!=="") { currentIndex = parseInt(val); renderQuestion(currentIndex); } }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('question-view').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            let score = 0;
+            answeredState.forEach((ans, idx) => { if(ans === questions[idx].correct) score++; });
+            
+            document.getElementById('result-score').innerText = `${score} / ${questions.length}`;
+            document.getElementById('result-time').innerText = document.getElementById('timer-display').innerText;
+            document.getElementById('result-percent').innerText = `${Math.round((score/questions.length)*100)}%`;
+        }
+
+        function viewReview() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function resetQuiz() {
+            answeredState = new Array(questions.length).fill(null);
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        // Initialize jump menu
+        const select = document.getElementById('jump-select');
+        questions.forEach((q, i) => {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.innerText = `ข้อ ${q.id}: ${q.text.substring(0, 30)}...`;
+            select.appendChild(opt);
+        });
+
+    </script>
+</body>
+</html>
